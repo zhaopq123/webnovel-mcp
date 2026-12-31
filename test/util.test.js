@@ -42,6 +42,13 @@ test('sanitizeFilename 限长并去尾部点空格', () => {
   assert.equal(sanitizeFilename('abc...'), 'abc');
 });
 
+test('sanitizeFilename 规避 Windows 保留设备名', () => {
+  assert.equal(sanitizeFilename('CON'), '_CON');
+  assert.equal(sanitizeFilename('con.txt'), '_con.txt');
+  assert.equal(sanitizeFilename('COM1'), '_COM1');
+  assert.equal(sanitizeFilename('console'), 'console');
+});
+
 test('padChapter 零填充', () => {
   assert.equal(padChapter(1), '0001');
   assert.equal(padChapter(12), '0012');
